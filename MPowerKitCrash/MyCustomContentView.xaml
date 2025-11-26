@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentView xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             xmlns:vm="clr-namespace:MPowerKitCrash"
+             xmlns:mpowerkit="clr-namespace:MPowerKit.VirtualizeListView;assembly=MPowerKit.VirtualizeListView"
+             x:Class="MPowerKitCrash.MyCustomContentView" x:DataType="vm:CustomContentViewVM">
+    <Grid>
+
+        <mpowerkit:VirtualizeListView ItemsSource="{Binding Items}">
+            <mpowerkit:VirtualizeListView.ItemsLayout>
+                <mpowerkit:LinearLayout ItemSpacing="15" InitialCachePoolSize="2" />
+                <!-- InitialCachePoolSize is optional, default value is 2 -->
+            </mpowerkit:VirtualizeListView.ItemsLayout>
+            <mpowerkit:VirtualizeListView.ItemTemplate>
+                <DataTemplate x:DataType="vm:ItemVm">
+                    <!-- IMPORTANT: Root must be VirtualizeListViewCell -->
+                    <mpowerkit:VirtualizeListViewCell>
+                        <Border StrokeThickness="1" Stroke="LightGray" Padding="10" Margin="4">
+                            <Grid ColumnDefinitions="Auto,*" ColumnSpacing="12">
+                                <Image Source="dotnet_bot.png" WidthRequest="40" HeightRequest="40"/>
+                                <VerticalStackLayout Grid.Column="1" Spacing="2">
+                                    <Label Text="{Binding Title}" FontAttributes="Bold"/>
+                                    <Label Text="{Binding Subtitle}" FontSize="12" TextColor="Gray"/>
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </mpowerkit:VirtualizeListViewCell>
+                </DataTemplate>
+            </mpowerkit:VirtualizeListView.ItemTemplate>
+        </mpowerkit:VirtualizeListView>
+
+    </Grid>
+</ContentView>
